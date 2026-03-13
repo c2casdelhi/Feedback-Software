@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>FeedMe Feedback Form</title>
+
+<style>
+
+body{
+font-family:Arial;
+padding:40px;
+}
+
+input, textarea, select{
+width:300px;
+padding:8px;
+margin:10px 0;
+}
+
+button{
+padding:10px 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>FeedMe C2C Feedback</h2>
+
+<label>Unit Head</label><br>
+<input type="text" id="unit_head"><br>
+
+<label>People Present</label><br>
+<input type="text" id="attendees"><br>
+
+<label>Location</label><br>
+<select id="location">
+<option value="Online">Online</option>
+<option value="Office">Office</option>
+<option value="Custom">Custom</option>
+</select><br>
+
+<label>Feedback</label><br>
+<textarea id="feedback_text" maxlength="300"></textarea><br>
+
+<button onclick="submitFeedback()">Submit</button>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const office = params.get("office");
+const date = params.get("date");
+
+async function submitFeedback(){
+
+const unit_head=document.getElementById("unit_head").value;
+const attendees=document.getElementById("attendees").value;
+const location=document.getElementById("location").value;
+const feedback_text=document.getElementById("feedback_text").value;
+
+const response=await fetch("http://localhost:3000/addFeedback",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+office:office,
+meeting_date:date,
+unit_head:unit_head,
+attendees:attendees,
+location:location,
+feedback_text:feedback_text
+
+})
+
+});
+
+const data=await response.json();
+
+if(data.success){
+alert("Feedback saved!");
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

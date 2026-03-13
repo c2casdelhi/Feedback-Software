@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>FeedMe C2C Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .calendar {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f2f2f2;
+        }
+
+        .office {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="calendar">
+            <div>
+                <h2>Select Date</h2>
+                <input type="date" id="meetingDate">
+            </div>
+        </div>
+
+        <div class="office">
+            <h2>Select Office</h2>
+
+            <button onclick="selectOffice('DCO')">DCO</button>
+            <button onclick="selectOffice('Bangalore')">Bangalore</button>
+            <button onclick="selectOffice('Chennai')">Chennai</button>
+        </div>
+
+    </div>
+
+    <script>
+        function selectOffice(office) {
+
+            const date = document.getElementById("meetingDate").value;
+
+            if (date === "") {
+                alert("Please select a date first");
+                return;
+            }
+
+            window.location.href=
+            "activity.html?office="+office+"&date="+date;
+        }
+    </script>
+
+</body>
+
+</html>
